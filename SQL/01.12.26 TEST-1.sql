@@ -72,7 +72,8 @@ SELECT * FROM Products
 
 --TASK 1 - Bakı şəhərində edilmiş satışları göstərin.
 SELECT * FROM Sales
-WHERE City = N'Bakı';
+--WHERE City = N'Bakı';
+WHERE UPPER(City) = UPPER(N'Bakı')
 
 --TASK 2 - Miqdarı 10-dan çox olan satışları göstərin.
 SELECT * FROM Sales

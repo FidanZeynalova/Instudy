@@ -1,4 +1,4 @@
-   
+
 --CREATE DATABASE SecondDB;
 USE SecondDB;
 
@@ -16,7 +16,7 @@ CREATE TABLE Sales (
     );
 
 SELECT * FROM Sales
-DROP TABLE Sales
+--DROP TABLE Sales  əgər silmək istəsək
 
 INSERT INTO Sales VALUES
         (1, N'2026-01-03', N'Bakı', N'Mağaza', N'Kompüter', N'Noutbuk', 2, 1500.00),
@@ -193,4 +193,3 @@ SELECT p.ProductName,
        p.Category
 FROM Products AS p;
 
---GIT DENEME
