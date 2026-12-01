@@ -110,3 +110,59 @@ WHERE Product LIKE N'M%'
 --TASK 10 - Şəhəri Bakı və ya Gəncə olmayan satışları göstərin.
 SELECT * FROM Sales
 WHERE NOT City IN (N'Bakı',N'Gəncə')
+
+
+
+
+
+--HOME TASK
+--1.	Sumqayıt şəhərindəki satışları göstərin.
+
+SELECT * FROM Sales
+WHERE City = N'Sumqayıt';
+
+--2.	Kateqoriyası Mobil olan satışların SaleID, Product və Quantity sütunlarını göstərin.
+
+SELECT SaleID,Product,Quantity FROM Sales
+WHERE Category = N'Mobil';
+
+--3.	Vahid qiyməti 500-dən çox və miqdarı 2-dən çox olan satışları göstərin.
+
+SELECT * FROM Sales
+WHERE UnitPrice >= 500 AND Quantity >= 2;
+
+--4.	Fevral ayında (2026-02-01 ilə 2026-02-28 arasında) edilmiş satışları göstərin.
+
+SELECT * FROM Sales
+WHERE SaleDate BETWEEN '2026-02-01' AND '2026-02-28';
+
+--5.	Bakı və ya Gəncə şəhərində edilmiş və kanalı Onlayn olan satışları göstərin.
+
+SELECT * FROM Sales
+WHERE (City IN (N'Bakı',N'Gəncə')) AND Channel = N'Onlayn';
+
+--6.	Products cədvəlindən qiyməti 100 ilə 500 arasında olan məhsulları göstərin.
+
+SELECT * FROM Products
+WHERE  Price BETWEEN 100 AND 500;
+
+--7.	Products cədvəlindən kateqoriyası Aksesuar və ya Mobil olan məhsulların adını və qiymətini göstərin.
+
+SELECT ProductID,ProductName,Price FROM Products
+WHERE Category IN(N'Aksesuar',N'Mobil');
+
+--8.	Products cədvəlindən adı r hərfi ilə bitən məhsulları göstərin.
+
+SELECT * FROM Products
+WHERE ProductName LIKE '%r';
+
+--9.	Products cədvəlindən anbar sayı 50-dən az və qiyməti 100-dən çox olan məhsulları göstərin.
+
+SELECT * FROM Products
+WHERE Stock <= 50 AND Price >= 100;
+
+
+--10.	Products cədvəlindən adının ikinci hərfi o olan məhsulları göstərin.
+
+SELECT * FROM Products
+WHERE ProductName LIKE N'_o%'
