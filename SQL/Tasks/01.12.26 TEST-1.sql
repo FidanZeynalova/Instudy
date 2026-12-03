@@ -14,8 +14,9 @@ CREATE TABLE Sales (
 );
 
 SELECT * FROM Sales 
-
+DROP TABLE Sales
 GO
+
 INSERT INTO Sales VALUES
     (1, N'2026-01-03', N'Bakı', N'Mağaza', N'Kompüter', N'Noutbuk', 2, 1500.00),
     (2, N'2026-01-05', N'Bakı', N'Onlayn', N'Aksesuar', N'Qulaqlıq', 5, 120.00),
@@ -165,4 +166,4 @@ WHERE Stock <= 50 AND Price >= 100;
 --10.	Products cədvəlindən adının ikinci hərfi o olan məhsulları göstərin.
 
 SELECT * FROM Products
-WHERE ProductName LIKE N'_o%'
+WHERE ProductName LIKE N'_o%';
