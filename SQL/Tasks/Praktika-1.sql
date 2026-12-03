@@ -1,4 +1,3 @@
-
 --CREATE DATABASE SecondDB;
 USE SecondDB;
 
@@ -71,42 +70,27 @@ INSERT INTO Products VALUES
         (11, N'Router', N'Şəbəkə', 95.00, 60),
         (12, N'Powerbank', N'Mobil', 70.00, 90);
 
-
-
 --TASK 1
 --Sales cədvəlindən bütün sətirləri və bütün sütunları çıxarın.
-
 SELECT DISTINCT City FROM Sales;
-
 SELECT DISTINCT Channel FROM Sales
-
 SELECT DISTINCT Product FROM Sales
-
-
 --TASK 2
 --Hər satış üçün yalnız tarixi, şəhəri və məhsulun adını göstərin.
 SELECT SaleDate,City,Product
 FROM Sales;
-
-
-
 --TASK 3
 --Satış olan şəhərlərin siyahısını çıxarın. Hər şəhər bir dəfə görünsün.
-
 SELECT DISTINCT City FROM Sales
-
 --TASK 4
 --Hansı kateqoriya və satış kanalı cütlükləri mövcuddur? Eyni cütlük təkrar çıxmas
 SELECT DISTINCT Category,Channel
 FROM Sales;
-
 --TASK 5
 --Product sütununu Mehsul, Quantity sütununu Say adı ilə göstərin.
 SELECT Product as Mehsul,
     Quantity as Say
 FROM Sales 
-
-
 --TASK 6
 --Hər satışın məbləğini (say vurulsun vahid qiymətə) hesablayın. SaleID, Product və Amount sütunlarını göstərin.
 SELECT SaleID,Product,Quantity,UnitPrice,
@@ -144,24 +128,19 @@ FROM Sales
 --TASK 1 - Satışların kateqoriyalarını təkrarsız siyahı ilə göstərin.
 SELECT DISTINCT Category
 FROM Sales;
-
 --TASK 2 - Hər satış üçün tarixi, şəhəri və kanalı göstərin.
 SELECT SaleDate, City, Channel
 FROM Sales;
-
 --TASK 3 - Hansı satış kanalları var? Hər kanal bir dəfə görünsün.
 SELECT DISTINCT Channel
 FROM Sales;
-
 --TASK 4 - Şəhər və kanal cütlüklərinin təkrarsız siyahısını çıxarın.
 SELECT DISTINCT City, Channel
 FROM Sales;
-
---TASK 5 - SaleDate sütununu Tarix, City sütununu Seher adı ilə göstərin.
+o--TASK 5 - SaleDate sütununu Tarix, City sütununu Seher adı ilə göstərin.
 SELECT SaleDate AS Tarix,
        City     AS Seher
 FROM Sales;
-
 --TASK 6 - Hər satış üçün SaleID, Product, Quantity, UnitPrice və hesablanmış Amount sütunlarını göstərin.
 SELECT SaleID,
        Product,
@@ -169,25 +148,20 @@ SELECT SaleID,
        UnitPrice,
        Quantity * UnitPrice AS Amount
 FROM Sales;
-
 --TASK 7 - Hər satış üçün məbləğin 5 faizi olan komissiyanı hesablayın. SaleID, Amount və Commission göstərilsin.
 SELECT SaleID,
        Quantity * UnitPrice        AS Amount,
        Quantity * UnitPrice * 0.05 AS Commission
 FROM Sales;
-
 --TASK 8 - Products cədvəlindən məhsulun adını, qiymətini və qiymətin 20 manat artırılmış halını (NewPrice) göstərin.
 SELECT ProductName,
        Price,
        Price + 20 AS NewPrice
 FROM Products;
-
 --TASK 9 - Products cədvəlindən hər məhsulun anbardakı ümumi dəyərini (qiymət vurulsun anbar sayına) hesablayın. ProductName və StockValue göstərilsin.
 SELECT ProductName,
        Price * Stock AS StockValue
 FROM Products;
-
-
 --TASK 10 - Products cədvəlinə p adını verin və p.ProductName ilə p.Category sütunlarını göstərin.
 SELECT p.ProductName,
        p.Category

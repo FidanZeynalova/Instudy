@@ -61,23 +61,77 @@ SELECT CustomerID,FullName,Phone,Email FROM Customers
 WHERE Phone IS NULL AND Email IS NULL;
 --TASK 4 - Bonusu qeyd olunmamış işçilərin adını və maaşını göstərin.
 SELECT EmployeeID,FullName,Salary FROM Employees
-WHERE Bonus IS NULL
+WHERE Bonus IS NULL;
 --TASK 5 - Müştərilərin adını və telefonunu göstərin. Telefonu olmayanların yerində Yoxdur sözü çıxsın.
 SELECT CustomerID,FullName, 
     COALESCE(Phone,N'Yoxdur') AS Phone
-FROM Customers
+FROM Customers;
 --TASK 6 - Hər işçi üçün maaş və bonusun cəmini (TotalPay) göstərin. Bonusu olmayan işçinin bonusu 0 sayılsın.
-SELECT EmployeeID,Salary,Bonus,
+SELECT EmployeeID,FullName,Salary,Bonus,
        Salary + COALESCE(Bonus,0) AS TotalPay
-FROM Employees
+FROM Employees;
 --TASK 7 - Neçə müştərinin telefon nömrəsi qeyd olunub?
-Select COUNT(Phone) AS PhoneCount
-FROM Customers
-WHERE Phone IS NOT NULL
+SELECT COUNT(Phone) AS PhoneCount
+FROM Customers;
 --TASK 8 - Cədvəldə cəmi neçə müştəri var və onlardan neçəsinin e-poçtu qeyd olunub? Bir sorğuda iki sütunla göstərin.
-SELECT COUNT(FullName) AS CustomerCount
-       
-        FROM Customers
+SELECT COUNT(*) AS CustomerCount,
+       COUNT(Email) AS EmailCount
+FROM Customers;
 --TASK 9 - Bonusu olan işçilərin orta bonusunu hesablayın.
+SELECT AVG(Bonus) AS AvgBonus
+FROM Employees
+WHERE Bonus IS NOT NULL;
 --TASK 10 - Hər müştəri üçün əlaqə vasitəsini göstərin: telefon varsa telefon, o yoxdursa e-poçt, ikisi də yoxdursa Əlaqə yoxdur yazılsın.
+SELECT CustomerID, FullName,
+       COALESCE(Phone, Email, N'Əlaqə yoxdur') AS Contact
+FROM Customers;
 
+
+--Home Tasks
+--1. Rəhbəri olmayan işçini tapın.
+SELECT EmployeeID, FullName, ManagerID
+FROM Employees
+WHERE ManagerID IS NULL;
+
+--2. Telefon nömrəsi qeyd olunmuş müştəriləri göstərin.
+SELECT CustomerID, FullName, Phone
+FROM Customers
+WHERE Phone IS NOT NULL;
+
+--3. Telefonu qeyd olunmamış və Bakıda yaşayan müştəriləri göstərin.
+SELECT CustomerID, FullName, City, Phone
+FROM Customers
+WHERE Phone IS NULL AND City = N'Bakı';
+
+--4. Bonusu qeyd olunmuş işçilərin adını və bonusunu göstərin.
+SELECT FullName, Bonus
+FROM Employees
+WHERE Bonus IS NOT NULL;
+
+--5. Hər işçi üçün FullName, Bonus və TotalPay göstərin.
+SELECT FullName, Bonus,
+       Salary + COALESCE(Bonus, 0) AS TotalPay
+FROM Employees;
+
+--6. Müştərilərin adını və e-poçtunu göstərin. E-poçtu olmayanlar üçün "e-poçt yoxdur" yazılsın.
+SELECT FullName,
+       COALESCE(Email, N'e-poçt yoxdur') AS Email
+FROM Customers;
+
+--7. Neçə işçinin bonusu qeyd olunub?
+SELECT COUNT(Bonus) AS BonusCount
+FROM Employees;
+
+--8. Bütün işçilər üzrə orta bonus (bonusu olmayan 0 sayılsın).
+SELECT AVG(COALESCE(Bonus, 0)) AS AvgBonus
+FROM Employees;
+
+--9. Salary / Bonus nisbəti. Bonus 0 olarsa xəta çıxmasın, nəticə boş qalsın.
+SELECT EmployeeID, FullName,
+       Salary / NULLIF(Bonus, 0) AS Ratio
+FROM Employees;
+
+--10. Rəhbəri 1 nömrəli işçi olmayan bütün işçilər (rəhbəri boş olanlar da daxil).
+SELECT EmployeeID, FullName, ManagerID
+FROM Employees
+WHERE ManagerID <> 1 OR ManagerID IS NULL;
