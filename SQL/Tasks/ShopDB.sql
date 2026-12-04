@@ -224,3 +224,5 @@ GO
 --3)	ləğv edilməmiş, nağd ödənişli və brutto məbləği 1000 AZN-dən çox olan sifarişlər.
 --Hər sifariş bir dəfə görünür. Sütunlar: OrderID, Status, PaymentType, DiscountPct, GrossAmount, Reason.
 --Reason: "Yüksək endirim", "Ödəniş növü yoxdur" və ya "Böyük nağd ödəniş". Sifariş bir neçə qaydaya düşürsə, siyahıda birinci gələn yazılır.
+
+--TEST COMMIT-BU SILINECEK
