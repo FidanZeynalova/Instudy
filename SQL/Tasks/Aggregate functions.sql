@@ -76,6 +76,7 @@ SELECT SUM(Quantity) AS SumQuantity FROM Sales GROUP BY Quantity;
 SELECT SUM(UnitPrice) AS Amount FROM Sales GROUP BY UnitPrice; 
 --4.	Ən ucuz və ən bahalı vahid qiyməti bir sorğuda göstərin.
 
+
 --5.	Orta vahid qiyməti hesablayın.
 --6.	Hər şəhər üzrə satışların sayını göstərin.
 --7.	Hər kateqoriya üzrə ümumi gəliri göstərin.
