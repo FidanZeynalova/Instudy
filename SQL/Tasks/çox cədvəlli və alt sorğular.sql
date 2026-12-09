@@ -117,7 +117,7 @@ INNER JOIN Customers c ON c.CustomerID = o.CustomerID
 INNER JOIN Products p ON p.ProductID = o.ProductID
 ORDER BY OrderID;
 --2.	Əvvəlki sorğuya hər sifarişin məbləğini (miqdar vurulsun qiymətə) də əlavə edin. Sütun adı Amount olsun.
-SELECT o.OrderID,c.FullName,p.ProductName,o.Quantity * p.Price AS SumProducts FROM Orders o
+SELECT o.OrderID,c.FullName,p.ProductName,o.Quantity * p.Price AS Amount FROM Orders o
 INNER JOIN Customers c ON c.CustomerID = o.CustomerID
 INNER JOIN Products p ON p.ProductID = o.ProductID
 ORDER BY OrderID;
@@ -127,9 +127,70 @@ LEFT JOIN Customers c ON c.CustomerID = o.CustomerID
 INNER JOIN Products p ON p.ProductID = o.ProductID
 GROUP BY c.CustomerID,c.FullName;
 --4.	Hər işçinin adını və rəhbərinin adını göstərin. Rəhbəri olmayan işçi də siyahıda olsun.
+SELECT e.FullName AS Employee,m.FullName AS Manager FROM Employees e
+LEFT JOIN Employees m ON e.ManagerID = m.EmployeeID
+ORDER BY e.EmployeeID;
 --5.	Qiyməti bütün məhsulların orta qiymətindən yüksək olan məhsulları göstərin.
+SELECT ProductName,Price FROM Products 
+WHERE Price > (SELECT AVG(Price) FROM Products)
+ORDER BY Price DESC;
 --6.	Ən azı bir sifariş vermiş müştərilərin adlarını göstərin.
+SELECT c.FullName,COUNT(o.OrderID) AS CountOrder FROM Customers c
+LEFT JOIN Orders o ON o.CustomerID = c.CustomerID
+GROUP BY c.CustomerID,c.FullName
+HAVING COUNT(o.OrderID) >= 1
+
+SELECT FullName FROM Customers 
+WHERE CustomerID IN (SELECT CustomerID FROM Orders);
 --7.	Heç sifariş verməyən müştəriləri alt sorğu ilə tapın.
+SELECT c.FullName FROM Customers c
+WHERE NOT EXISTS (SELECT 1 FROM Orders o WHERE o.CustomerID = c.CustomerID);
 --8.	Ləğv edilmiş (statusu Ləğv) sifarişi olan müştərilərin adlarını göstərin.
+SELECT c.FullName FROM Customers c
+WHERE EXISTS(SELECT 1 FROM Orders o WHERE o.CustomerID = c.CustomerID AND o.Status = N'Ləğv'); 
+
+SELECT FullName FROM Customers
+WHERE CustomerID IN (SELECT CustomerID FROM Orders WHERE Status = N'Ləğv')
 --9.	Əvvəlcə hər müştərinin sifariş sayını hesablayın. Sonra sifariş sayı 2-dən çox olan müştərilərin adını və sifariş sayını göstərin.
+SELECT c.FullName,COUNT(o.OrderID) AS CountOrder FROM Customers c
+LEFT JOIN Orders o ON o.CustomerID = c.CustomerID
+GROUP BY c.FullName
+HAVING COUNT(o.OrderID) > 2;
 --10.	Maaşı bütün işçilərin orta maaşından çox olan işçiləri göstərin.
+SELECT FullName,Salary FROM Employees 
+WHERE Salary > (SELECT AVG(Salary) FROM Employees)
+ORDER BY Salary DESC;
+
+--HOME TASKS
+--1.	Çatdırılmış sifarişlər üçün müştərinin adını, sifariş tarixini və məhsulun adını göstərin.
+SELECT c.FullName,o.OrderDate,p.ProductName FROM Orders o
+INNER JOIN Customers c ON c.CustomerID = o.CustomerID
+INNER JOIN Products p ON p.ProductID = o.ProductID
+WHERE o.Status = N'Çatdırıldı'
+ORDER BY c.FullName;
+--2.	Hər məhsul kateqoriyası üzrə sifariş edilən ümumi miqdarı göstərin.
+SELECT p.Category,p.ProductName,SUM(o.Quantity) AS SumOrderQuantity FROM Orders o
+INNER JOIN Products p ON p.ProductID = o.ProductID
+GROUP BY p.Category,p.ProductName;
+--3.	Hər şəhər üzrə sifarişlərin ümumi məbləğini göstərin. Sütunlar: City və Revenue.
+SELECT c.City, SUM(o.Quantity * p.Price) AS Revenue FROM Orders o
+INNER JOIN Customers c ON c.CustomerID = o.CustomerID
+INNER JOIN Products p ON p.ProductID = o.ProductID
+GROUP BY c.City;
+--4.	Rəhbəri Kamran Əliyev olan işçilərin adlarını göstərin.
+SELECT e.FullName AS Employee,m.FullName AS Manager FROM Employees e
+LEFT JOIN Employees m ON e.ManagerID = m.EmployeeID
+WHERE e.ManagerID = 1;
+--5.	Ən bahalı məhsulun adını və qiymətini tapın.
+SELECT ProductName,Price FROM Products 
+WHERE  Price = (SELECT MAX(Price) FROM Products)
+ORDER BY ProductName;
+--6.	Ən son tarixdə edilmiş sifarişi göstərin.
+SELECT p.ProductName,o.OrderDate FROM Orders o
+INNER JOIN Products p ON p.ProductID = o.ProductID
+WHERE o.OrderDate = (SELECT MAX(OrderDate) FROM Orders)
+ORDER BY p.ProductName;
+--7.	Qiyməti 1000-dən çox olan məhsulların sifarişlərini göstərin. Sütunlar: OrderID, ProductID.
+--8.	Heç sifariş edilməyən məhsulları alt sorğu ilə tapın.
+--9.	Hər işçinin maaşının öz şöbəsinin orta maaşından nə qədər fərqləndiyini göstərin. Sütunlar: FullName, Salary, AvgSalary və Diff (maaş çıxılsın orta maaş).
+--10.	Qiyməti öz kateqoriyasındakı məhsulların orta qiymətindən yüksək olan məhsulları göstərin. ProductName, Category və Price çıxsın.
