@@ -134,3 +134,15 @@ GROUP BY c.City;
 SELECT c.FullName,p.ProductName FROM Customers c
 CROSS JOIN Products p;
 SELECT COUNT(*) FROM Customers c CROSS JOIN Products p;
+
+--HOME TASK
+--1.	Hər sifarişdə məhsulun adını və sifariş tarixini göstərin.
+--2.	Hər sifariş üçün müştərinin adını, sifariş tarixini və miqdarı göstərin.
+--3.	Bütün məhsulların adını və sifariş nömrələrini göstərin. Heç sifariş edilməyən məhsullar da görünsün.
+--4.	Bütün müştərilər (sifariş verməyənlər də) görünsün. Amma sorğuda FROM-dan sonra əvvəlcə Orders, sonra Customers yazılsın. FullName və OrderID göstərin.
+--5.	Həm sifariş verməyən müştərilər, həm də müştərisi tapılmayan sifarişlər (varsa) bir nəticədə görünsün. Sütunlar: FullName, OrderID.
+--6.	Hər məhsul üzrə sifariş sayını göstərin. Heç sifariş edilməyən məhsullar üçün 0 görünsün.
+--7.	Hər məhsul üzrə sifariş edilən ümumi miqdarı göstərin (yalnız sifariş edilmiş məhsullar).
+--8.	Gəncə şəhərindən olan müştərilərin sifarişlərini göstərin. Sütunlar: FullName, OrderID, Status.
+--9.	Sifariş sayı 2-dən çox olan müştərilərin adını və sifariş sayını göstərin.
+--10.	Hər sifariş üçün məbləği (miqdar vurulsun qiymətə) hesablayın. Sütunlar: OrderID, ProductName, Amount.
