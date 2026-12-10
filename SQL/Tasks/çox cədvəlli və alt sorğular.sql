@@ -191,6 +191,25 @@ INNER JOIN Products p ON p.ProductID = o.ProductID
 WHERE o.OrderDate = (SELECT MAX(OrderDate) FROM Orders)
 ORDER BY p.ProductName;
 --7.	Qiyməti 1000-dən çox olan məhsulların sifarişlərini göstərin. Sütunlar: OrderID, ProductID.
+SELECT o.OrderID,p.ProductID,p.ProductName FROM Orders o
+INNER JOIN Products p ON p.ProductID = o.ProductID
+WHERE p.Price > 1000;
 --8.	Heç sifariş edilməyən məhsulları alt sorğu ilə tapın.
+SELECT p.ProductName FROM Products p
+WHERE NOT EXISTS (SELECT 1 FROM Orders o WHERE p.ProductID = o.ProductID);
 --9.	Hər işçinin maaşının öz şöbəsinin orta maaşından nə qədər fərqləndiyini göstərin. Sütunlar: FullName, Salary, AvgSalary və Diff (maaş çıxılsın orta maaş).
+WITH DeptAvg AS (
+    SELECT DepartmentID, AVG(Salary) AS AvgSalary
+    FROM Employees
+    GROUP BY DepartmentID
+)
+SELECT e.FullName,
+       e.Salary,
+       d.AvgSalary,
+       e.Salary - d.AvgSalary AS Diff
+FROM Employees e
+INNER JOIN DeptAvg d ON d.DepartmentID = e.DepartmentID;
 --10.	Qiyməti öz kateqoriyasındakı məhsulların orta qiymətindən yüksək olan məhsulları göstərin. ProductName, Category və Price çıxsın.
+SELECT P.ProductName,P.Category,P.Price FROM Products P
+WHERE P.Price > (SELECT AVG(P2.Price) FROM Products P2
+                 WHERE P2.Category = p.Category);

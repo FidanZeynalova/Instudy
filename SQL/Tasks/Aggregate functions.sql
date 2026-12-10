@@ -71,15 +71,67 @@ GO
 --1.	Sales cədvəlində cəmi neçə satış (sətir) var?
 SELECT COUNT(SaleID) AS GeneralCount FROM Sales ;
 --2.	Satılan malların ümumi miqdarını (Quantity cəmi) hesablayın.
-SELECT SUM(Quantity) AS SumQuantity FROM Sales GROUP BY Quantity;
+SELECT SUM(Quantity) AS SumQuantity FROM Sales;
 --3.	Bütün satışların ümumi gəlirini hesablayın.
-SELECT SUM(UnitPrice) AS Amount FROM Sales GROUP BY UnitPrice; 
+SELECT SUM(UnitPrice * Quantity) AS Amount FROM Sales; 
 --4.	Ən ucuz və ən bahalı vahid qiyməti bir sorğuda göstərin.
-
-
+SELECT MAX(UnitPrice) AS MaxPrice,MIN(UnitPrice) AS MinPrice FROM Sales;
 --5.	Orta vahid qiyməti hesablayın.
+SELECT AVG(UnitPrice) AS AvgPrice FROM Sales;
 --6.	Hər şəhər üzrə satışların sayını göstərin.
+SELECT City,COUNT(SaleID) AS CountSale FROM Sales
+GROUP BY City;
 --7.	Hər kateqoriya üzrə ümumi gəliri göstərin.
+SELECT Category,SUM(UnitPrice * Quantity) AS Amount FROM Sales
+GROUP BY Category;
 --8.	Hər şəhər və hər kanal üzrə satılan ümumi miqdarı göstərin.
---9.	Ümumi gəliri 10000-dən çox olan şəhərləri və onların gəlirini göstərin.
+SELECT City,Channel,SUM(Quantity) AS Amount FROM Sales
+GROUP BY City,Channel;
+--9.	Ümumi gəliri 5000-dən çox olan şəhərləri və onların gəlirini göstərin.
+SELECT City,SUM(UnitPrice * Quantity) AS Amount FROM Sales
+GROUP BY City
+HAVING SUM(UnitPrice * Quantity) > 5000;
 --10.	Yalnız onlayn kanaldakı satışları nəzərə alaraq hər şəhərin gəlirini göstərin.
+SELECT City,SUM(UnitPrice * Quantity) AS Amount FROM Sales
+WHERE Channel = N'Onlayn'
+GROUP BY City;
+
+
+--Home Task
+--1.	Neçə fərqli məhsul satılıb?
+SELECT COUNT(DISTINCT Product) FROM Sales;
+--2.	Satılan miqdarın ortasını onluq kəsrlə hesablayın (tam ədədə yuvarlaqlaşmasın).
+SELECT AVG(CAST(Quantity AS DECIMAL(10,2))) AS AvgQuantity FROM Sales;
+--3.	Ən böyük satış məbləğini tapın.
+SELECT MAX(UnitPrice * Quantity) AS MaxPrice FROM Sales;
+--4.	Hər məhsul üzrə satılan ümumi miqdarı göstərin.
+SELECT Product,SUM(Quantity) AS Amount FROM Sales
+GROUP BY Product;
+--5.	Hər kateqoriya üzrə orta vahid qiyməti göstərin.
+SELECT Category,AVG(UnitPrice) AS AvgPrice FROM Sales
+GROUP BY Category;
+--6.	Hər şəhərdə ən böyük satış məbləğini göstərin.
+SELECT City,MAX(UnitPrice*Quantity) AS MaxPrice FROM Sales
+GROUP BY City;
+--7.	Employees cədvəlində hər şöbədəki işçilərin sayını və orta maaşı göstərin.
+SELECT DepartmentID,COUNT(EmployeeID) AS EmployeeCount,AVG(Salary) AS AvgSalary FROM Employees
+GROUP BY DepartmentID;
+--8.	Orta maaşı 2000-dən çox olan şöbələri göstərin.
+SELECT DepartmentID,AVG(Salary) AS AvgSalary FROM Employees
+GROUP BY DepartmentID
+HAVING AVG(Salary) > 2000;
+--9.	Satışların sayı 6-dan çox olan şəhərləri göstərin.
+SELECT City,COUNT(SaleID) AS CountSale FROM Sales
+GROUP BY City
+HAVING COUNT(SaleID) > 6;
+--10.	Satışları məbləğinə görə iki qrupa bölün: məbləği 1000 və ya çox olanlar Böyük, qalanlar Kiçik. Hər qrupda neçə satış olduğunu göstərin.
+SELECT CASE 
+       WHEN UnitPrice * Quantity >=1000 THEN N'Böyük'
+       ELSE N'Kiçik'
+    END AS SaleGroup,
+COUNT(SaleID) AS ProductCount FROM Sales
+GROUP BY 
+        CASE
+        WHEN UnitPrice * Quantity >= 1000 THEN N'Böyük'
+        ELSE N'Kiçik'
+    END;
