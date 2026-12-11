@@ -92,10 +92,22 @@ SELECT SaleID,Amount,
        ROW_NUMBER() OVER(ORDER BY Amount DESC,SaleID ASC) AS RowNum FROM SaleAmount
 ORDER BY RowNum DESC;
 --4.	İşçiləri maaşın azalması ilə sıralayın. Bərabər maaşlara eyni sıra verilsin, bərabərlikdən sonra isə sıra nömrəsi atlansın (1, 2, 2, 4 kimi). Sütunlar: FullName, Salary, SalaryRank.
-
+SELECT FullName,Salary, RANK() OVER(
+         ORDER BY Salary DESC) AS SalaryRank FROM Employees
+ORDER BY Salary DESC;
 --5.	Eyni tapşırığı elə edin ki, bərabərlikdən sonra sıra nömrəsi atlanmasın (1, 2, 2, 3 kimi). Sütunlar: FullName, Salary, SalaryRank.
+SELECT FullName,Salary,
+       DENSE_RANK() OVER(ORDER BY Salary DESC) AS SalaryRank FROM Employees
+ORDER BY Salary DESC;
 --6.	Hər şöbənin daxilində işçiləri maaşın azalması ilə sıralayın (hər şöbədə sıra yenidən 1-dən başlasın, bərabər maaşlara eyni sıra verilsin). Sütunlar: FullName, DepartmentID, Salary, DeptRank.
+SELECT FullName,DepartmentID,Salary,
+       RANK() OVER(PARTITION BY DepartmentID ORDER BY Salary DESC) AS DeptRank FROM Employees
+ORDER BY DepartmentID,Salary DESC;
 --7.	Hər satışın yanında həmin satışın şəhərinin ümumi gəlirini göstərin (sətirlər itməsin). Sütunlar: SaleID, City, Amount, CityTotal.
+WITH SaleAmount AS (
+     Select SaleID,City,UnitPrice * Quantity AS Amount FROM Sales)
+Select SaleID,City,Amount,
+       SUM(Amount) OVER(PARTITION BY SaleID) AS CityTotal FROM SaleAmount;
 --8.	Satışları tarixə görə sıralayın və hər satışın yanında əvvəlki satışın məbləğini göstərin. Sütunlar: SaleID, SaleDate, Amount, PrevAmount.
 --9.	Satışları tarixə görə sıralayın və hər satışda indiyədək yığılmış ümumi gəliri göstərin. Sütunlar: SaleID, SaleDate, Amount, RunningTotal.
 --10.	Satışları tarixə görə sıralayın və hər satışın yanında növbəti satışın məbləğini göstərin. Sütunlar: SaleID, SaleDate, Amount, NextAmount.
