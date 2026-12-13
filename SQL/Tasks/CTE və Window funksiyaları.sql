@@ -1,6 +1,6 @@
 --CTE və Window funksiyaları
-
 USE ShopDB;
+
 DROP TABLE IF EXISTS Sales
 GO
 CREATE TABLE Sales (
@@ -109,9 +109,19 @@ WITH SaleAmount AS (
 Select SaleID,City,Amount,
        SUM(Amount) OVER(PARTITION BY SaleID) AS CityTotal FROM SaleAmount;
 --8.	Satışları tarixə görə sıralayın və hər satışın yanında əvvəlki satışın məbləğini göstərin. Sütunlar: SaleID, SaleDate, Amount, PrevAmount.
+SELECT SaleID,SaleDate,UnitPrice * Quantity AS Amount,
+       LAG(UnitPrice * Quantity) OVER(ORDER BY SaleDate) AS PrevAmount FROM Sales   
+ORDER BY SaleDate;
 --9.	Satışları tarixə görə sıralayın və hər satışda indiyədək yığılmış ümumi gəliri göstərin. Sütunlar: SaleID, SaleDate, Amount, RunningTotal.
+SELECT SaleID,
+       SaleDate,
+       SUM(UnitPrice * Quantity)OVER(ORDER BY SaleDate,SaleID) AS RunningTotal FROM Sales
+ORDER BY SaleDate,SaleID;
 --10.	Satışları tarixə görə sıralayın və hər satışın yanında növbəti satışın məbləğini göstərin. Sütunlar: SaleID, SaleDate, Amount, NextAmount.
-
+SELECT SaleID,SaleDate,
+       UnitPrice * Quantity AS Amount,
+       LEAD(UnitPrice * Quantity) OVER(ORDER BY SaleDate) AS NextAmount FROM Sales
+ORDER BY SaleDate;
 
 --Ev tapşırığı
 --1.	Hər kateqoriya üzrə satışların sayını ara nəticədə hesablayın, sonra satış sayı 7-dən çox olan kateqoriyaları göstərin.

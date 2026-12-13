@@ -1,5 +1,5 @@
 --INNER, LEFT, RIGHT və FULL OUTER JOIN 
-USE MYFirstDB
+USE MYFirstDB;
 
 DROP TABLE IF EXISTS Customers;
 GO
@@ -137,12 +137,41 @@ SELECT COUNT(*) FROM Customers c CROSS JOIN Products p;
 
 --HOME TASK
 --1.	Hər sifarişdə məhsulun adını və sifariş tarixini göstərin.
+SELECT o.OrderID,p.ProductName,o.OrderDate FROM Orders o
+JOIN Products p ON p.ProductID = o.ProductID;
 --2.	Hər sifariş üçün müştərinin adını, sifariş tarixini və miqdarı göstərin.
+SELECT c.FullName,o.OrderDate,o.Quantity FROM Orders o
+JOIN Customers c ON c.CustomerID = o.CustomerID;
 --3.	Bütün məhsulların adını və sifariş nömrələrini göstərin. Heç sifariş edilməyən məhsullar da görünsün.
+SELECT p.ProductName,o.OrderID FROM Products p
+LEFT JOIN Orders o ON p.ProductID = o.ProductID;
 --4.	Bütün müştərilər (sifariş verməyənlər də) görünsün. Amma sorğuda FROM-dan sonra əvvəlcə Orders, sonra Customers yazılsın. FullName və OrderID göstərin.
+SELECT c.FullName,o.OrderID FROM Orders o
+RIGHT JOIN Customers c ON c.CustomerID = o.CustomerID;
+
+SELECT c.FullName,o.OrderID FROM Customers c
+LEFT JOIN Orders o ON c.CustomerID = o.CustomerID;
+
 --5.	Həm sifariş verməyən müştərilər, həm də müştərisi tapılmayan sifarişlər (varsa) bir nəticədə görünsün. Sütunlar: FullName, OrderID.
+SELECT c.FullName,o.OrderID FROM Customers c
+FULL OUTER JOIN Orders o ON c.CustomerID = o.CustomerID;
 --6.	Hər məhsul üzrə sifariş sayını göstərin. Heç sifariş edilməyən məhsullar üçün 0 görünsün.
+SELECT p.ProductName,COUNT(o.OrderID) AS CountOrders FROM Products p
+LEFT JOIN Orders o ON p.ProductID = o.ProductID
+GROUP BY p.ProductName;
 --7.	Hər məhsul üzrə sifariş edilən ümumi miqdarı göstərin (yalnız sifariş edilmiş məhsullar).
+SELECT p.ProductName,SUM(ISNULL(o.Quantity,0)) AS SumQuantity FROM Orders o
+JOIN  Products p ON p.ProductID = o.ProductID
+GROUP BY p.ProductName;
 --8.	Gəncə şəhərindən olan müştərilərin sifarişlərini göstərin. Sütunlar: FullName, OrderID, Status.
+SELECT c.FullName,c.City,o.OrderID,o.Status FROM Orders o
+JOIN Customers c ON c.CustomerID = o.CustomerID
+WHERE c.City = N'Gəncə'
 --9.	Sifariş sayı 2-dən çox olan müştərilərin adını və sifariş sayını göstərin.
+SELECT c.FullName,c.City,COUNT(o.OrderID) CountOrder FROM Customers c
+JOIN Orders o ON c.CustomerID = o.CustomerID
+GROUP BY c.CustomerID,c.FullName,c.City
+HAVING COUNT(o.OrderID) > 2
 --10.	Hər sifariş üçün məbləği (miqdar vurulsun qiymətə) hesablayın. Sütunlar: OrderID, ProductName, Amount.
+SELECT o.OrderID,p.ProductName,p.Price * o.Quantity AS Amount FROM Products p
+JOIN Orders o ON p.ProductID = o.ProductID
