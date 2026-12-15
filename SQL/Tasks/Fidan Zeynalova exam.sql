@@ -320,8 +320,8 @@ UNION ALL SELECT 'Orders',    COUNT(*) FROM Orders;
 
 
 --31.Products cədvəlindən hər məhsulun adını,qiymətini və gəlirini profit sütununda göstərin.
-SELECT ProductName,Price,
-       ISNULL(Price - Cost,0) AS Profit FROM Products;
+SELECT ProductName,Price,Cost,
+       Price - Cost AS Profit FROM Products;
 
 --32.Müştərinin yaşadığı şəhərlərin sıyahısını göstərin hər şəhər yalnız bir dəfə çıxsın,şəhəri olmayanlarda çıxmasın.
 SELECT DISTINCT City FROM Customers
@@ -355,7 +355,7 @@ FROM Products;
 --38.Hər category üzrə məhsul sayı ProductCount və orta qiymət
 SELECT Category,
        COUNT(ProductID) AS ProductCount,
-       AVG(Price) AS AvgPrice FROM Products
+       CAST(AVG(Price) AS DECIMAL(10,2)) AS AvgPrice FROM Products
 GROUP BY Category;
 
 --39.5den çox olan sifariş müştərilərin CustomerİD-sini və sifariş sayını orderCount göstərin.
